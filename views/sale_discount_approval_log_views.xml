@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_discount_approval_log_list" model="ir.ui.view">
+        <field name="name">sale.discount.approval.log.list</field>
+        <field name="model">sale.discount.approval.log</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0">
+                <field name="date"/>
+                <field name="order_id"/>
+                <field name="user_id"/>
+                <field name="action"/>
+                <field name="max_discount"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_discount_approval_log_search" model="ir.ui.view">
+        <field name="name">sale.discount.approval.log.search</field>
+        <field name="model">sale.discount.approval.log</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="order_id"/>
+                <field name="user_id"/>
+                <filter name="filter_request" string="Requests" domain="[('action', '=', 'request')]"/>
+                <filter name="filter_approve" string="Approvals" domain="[('action', '=', 'approve')]"/>
+                <filter name="filter_reject" string="Rejections" domain="[('action', '=', 'reject')]"/>
+                <group>
+                    <filter name="group_action" string="Action" context="{'group_by': 'action'}"/>
+                    <filter name="group_user" string="User" context="{'group_by': 'user_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_discount_approval_log" model="ir.actions.act_window">
+        <field name="name">Discount Approvals</field>
+        <field name="res_model">sale.discount.approval.log</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <menuitem id="menu_discount_approval_log"
+              name="Discount Approvals"
+              parent="sale.sale_order_menu"
+              action="action_discount_approval_log"
+              groups="sale_discount_approval.group_discount_approver"
+              sequence="50"/>
+</odoo>
