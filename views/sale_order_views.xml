@@ -11,17 +11,19 @@
                 <button name="action_request_discount_approval" type="object"
                         string="Request Discount Approval" class="btn-primary"
                         invisible="discount_approval_state not in ('required', 'rejected')"/>
+
                 <button name="action_approve_discount" type="object"
                         string="Approve Discount" class="btn-primary"
                         groups="sale_discount_approval.group_discount_approver"
                         invisible="discount_approval_state != 'to_approve'"/>
+                        
                 <button name="action_reject_discount" type="object"
                         string="Reject Discount"
                         groups="sale_discount_approval.group_discount_approver"
                         invisible="discount_approval_state != 'to_approve'"/>
             </xpath>
 
-            <!-- Warning banner at the top of the sheet -->
+            <!-- *TODO Warning banner at the top of the sheet -->
             <xpath expr="//div[@name='button_box']" position="before">
                 <div class="alert alert-warning" role="alert"
                      invisible="discount_approval_state not in ('required', 'to_approve', 'rejected')">

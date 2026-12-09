@@ -63,7 +63,7 @@ class SaleOrder(models.Model):
                 order.discount_approval_state = 'required'
 
     def _create_discount_log(self, action):
-        self.ensure_one()
+        self.ensure_one() #! makes sure it runs for exactly one order.
         self.env['sale.discount.approval.log'].create({
             'order_id': self.id,
             'action': action,
@@ -77,8 +77,9 @@ class SaleOrder(models.Model):
             if order.discount_approval_state not in ('required', 'rejected'):
                 raise UserError(_("Order %s does not need discount approval.", order.name))
             order.discount_approval_state = 'to_approve'
-            order._create_discount_log('request')
-            order.message_post(body=_(
+
+            order._create_discount_log('request') # *! writes the audit row.
+            order.message_post(body=_( # ! writes the note in the chatter.
                 "Discount approval requested (highest discount: %s%%).",
                 order.max_line_discount,
             ))
